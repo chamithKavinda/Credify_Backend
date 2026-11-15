@@ -71,7 +71,8 @@ public class AdminController {
     public List<Review> reviewQueue() {
         return reviews.findAll().stream()
                 .filter(review -> "PENDING".equals(review.status)
-                        || "NEEDS_REVIEW".equals(review.authenticityStatus))
+                        || "NEEDS_REVIEW".equals(review.authenticityStatus)
+                        || "FLAGGED".equals(review.authenticityStatus))
                 .sorted((left, right) -> right.createdAt.compareTo(left.createdAt))
                 .toList();
     }
