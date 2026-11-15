@@ -257,8 +257,7 @@ public class ReviewController {
     }
 
     private boolean requiresModeration(Review review) {
-        return "PENDING".equals(review.authenticityStatus)
-                || "NEEDS_REVIEW".equals(review.authenticityStatus);
+        return !"VERIFIED".equals(review.authenticityStatus);
     }
 
     /** If the Python service is offline, preserve the review and send it to manual moderation. */
